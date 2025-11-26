@@ -1,0 +1,317 @@
+/* Small Red Ribbon Line */
+.red-ribbon {
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(90deg, #FF0000 0%, #B22222 100%);
+    border-radius: 4px;
+    margin: 0 auto 10px auto;
+}
+/* Right Side Animated Buttons */
+.right-side-buttons {
+    position: fixed;
+    top: 40%;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 1000;
+}
+.right-side-buttons .animated-btn {
+    border-radius: 8px 0 0 8px;
+    text-align: right;
+    animation: bounceInRight 1.2s;
+}
+.nps-btn {
+    animation-delay: 0.2s;
+}
+.gpf-btn {
+    animation-delay: 0.5s;
+}
+@keyframes bounceInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(120px) scale(0.7);
+    }
+    60% {
+        opacity: 1;
+        transform: translateX(-20px) scale(1.1);
+    }
+    80% {
+        transform: translateX(10px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+/* Animated Side Buttons */
+.side-buttons {
+    position: fixed;
+    top: 40%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 1000;
+}
+.animated-btn {
+    display: block;
+    padding: 12px 24px;
+    color: #fff;
+    background: #0033A0;
+    border-radius: 0 8px 8px 0;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s, background 0.3s;
+    animation: slideInLeft 1.2s;
+}
+.animated-btn:hover {
+    background: #FF0000;
+    transform: scale(1.08) translateX(10px);
+}
+.bhadratha-btn {
+    animation-delay: 0.2s;
+}
+.cfms-btn {
+    animation-delay: 0.5s;
+}
+@keyframes slideInLeft {
+    0% { transform: translateX(-120px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('images/ap-police-amblem.jpg') no-repeat center center fixed;
+    background-size: 400px 400px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    position: relative;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+}
+}
+
+/* Navbar */
+.navbar {
+    background-color: #0033A0; /* Deep Blue */
+}
+.navbar-brand, .nav-link {
+    color: #0033A0 !important;
+    background: rgba(255,255,255,0.7);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: bold;
+}
+.nav-link:hover {
+    color: #FF0000 !important; /* Red hover */
+}
+.nav-link.active {
+    font-weight: bold;
+    border-bottom: 2px solid #FF0000;
+}
+.navbar-logo {
+    height: 50px;
+    margin-right: 10px;
+}
+
+/* Hero Section */
+.hero-section {
+    background: rgba(0, 51, 160, 0.5); /* Semi-transparent blue overlay */
+    color: #fff;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 40px 0;
+    text-align: center;
+    border-bottom: 5px solid #FF0000;
+}
+.hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+.hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* General Section */
+.section {
+    padding: 60px 0;
+}
+.section h2 {
+    font-size: 2rem;
+    color: #0033A0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.section p {
+    font-size: 1rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+/* Officer Profiles */
+.officer-card {
+    text-align: center;
+    margin-bottom: 20px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-left: 4px solid #FF0000;
+}
+.officer-card img {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid #0033A0;
+    margin-bottom: 15px;
+}
+.officer-card h4 {
+    font-size: 1.2rem;
+    color: #0033A0;
+}
+
+/* Gallery Section */
+.gallery-item {
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s;
+}
+.gallery-item img:hover {
+    transform: scale(1.1);
+}
+
+/* Resources Section */
+.section ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+.section ul li {
+    margin: 10px 0;
+}
+.section ul a {
+    color: #0033A0;
+    text-decoration: none;
+    font-size: 1rem;
+}
+.section ul a:hover {
+    color: #FF0000;
+}
+
+/* Contact Form */
+.contact-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-top: 5px solid #FF0000;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.form-label {
+    color: #0033A0;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #0033A0;
+    border-color: #0033A0;
+}
+.btn-primary:hover {
+    background-color: #FF0000;
+    border-color: #FF0000;
+}
+
+/* Floating Images */
+.floating-image-1, .floating-image-2 {
+    position: absolute;
+    width: 150px;
+    opacity: 0.8;
+    z-index: 10;
+}
+.floating-image-1 {
+    top: 300px;
+    animation: floatHorizontal 20s linear infinite;
+}
+.floating-image-2 {
+    top: 600px;
+    animation: floatHorizontal 24s linear infinite reverse;
+}
+@keyframes floatHorizontal {
+    0% { transform: translateX(-200px); }
+    100% { transform: translateX(calc(100vw + 200px)); }
+}
+
+/* Floating linked image */
+.float-image {
+    position: absolute;
+    top: 150px;
+    width: 200px;
+    opacity: 0.9;
+    z-index: 20;
+    animation: floatHorizontal 18s linear infinite;
+}
+
+/* Footer */
+footer {
+    background-color: #0033A0;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 999;
+}
+footer a {
+    color: #FF0000;
+    text-decoration: none;
+}
+footer a:hover {
+    color: #fff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    .hero-section p {
+        font-size: 1rem;
+    }
+    .section h2 {
+        font-size: 1.5rem;
+    }
+    .floating-image-1, .floating-image-2 {
+        width: 100px;
+    }
+    .officer-card, .gallery-item {
+        max-width: 350px;
+        margin: 0 auto 20px;
+    }
+    
+}

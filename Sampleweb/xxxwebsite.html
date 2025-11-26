@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andhra Pradesh Special Police</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            position: relative;
+            overflow-x: hidden; /* Prevent horizontal scrollbar */
+        }
+        .navbar {
+            background-color: #0033A0; /* Deep Blue */
+        }
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+        }
+        .nav-link:hover {
+            color: #FF0000 !important; /* Red hover */
+        }
+        .navbar-logo {
+            height: 50px;
+            margin-right: 10px;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 51, 160, 0.7), rgba(0, 51, 160, 0.7)), url('https://via.placeholder.com/1920x400') no-repeat center center;
+            background-size: cover;
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 5px solid #FF0000;
+        }
+        .section {
+            padding: 60px 0;
+        }
+        .officer-card {
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #FF0000;
+        }
+        .officer-card img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #0033A0;
+        }
+        .contact-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-top: 5px solid #FF0000;
+        }
+        .btn-primary {
+            background-color: #0033A0;
+            border-color: #0033A0;
+        }
+        .btn-primary:hover {
+            background-color: #FF0000;
+            border-color: #FF0000;
+        }
+        /* Floating Images */
+        .floating-image-1, .floating-image-2 {
+            position: absolute;
+            width: 150px;
+            opacity: 0.8;
+            z-index: 10;
+        }
+        .floating-image-1 {
+            top: 300px;
+            animation: floatHorizontal 10s linear infinite;
+        }
+        .floating-image-2 {
+            top: 600px;
+            animation: floatHorizontal 12s linear infinite reverse; /* Reverse direction for variety */
+        }
+        @keyframes floatHorizontal {
+            0% { transform: translateX(-200px); } /* Start off-screen left */
+            100% { transform: translateX(calc(100vw + 200px)); } /* Move to off-screen right */
+        }
+        /* Gallery Section */
+        .gallery-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .gallery-item {
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.1);
+        }
+        footer {
+            background-color: #0033A0;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        footer a {
+            color: #FF0000;
+        }
+        footer a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://via.placeholder.com/50x50?text=APSP+Logo" alt="APSP Logo" class="navbar-logo">
+                Andhra Pradesh Special Police
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#officers">Officers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resources">Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Images -->
+<a href="https://citizen.appolice.gov.in/jsp/homePage.do?method=getHomePageElements"> <!-- replace with your target page -->
+    <img src="C:\Users\HP\OneDrive\Desktop\Desktop\images\ap-police-amblem.jpg" alt="Floating Button" class="floating-img">
+  </a>
+    <!-- <img src="C:\Users\HP\OneDrive\Desktop\Desktop\images\ap-police-amblem.jpg" alt="alt="Clickable Image" " class="floating-image-1" href="https://citizen.appolice.gov.in/jsp/homePage.do?method=getHomePageElements" target="_blank"> -->
+        
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1>Welcome to Andhra Pradesh Special Police</h1>
+            <p>Protecting our community with courage, integrity, and dedication.</p>
+            <a href="#contact" class="btn btn-primary btn-lg">Connect with Us</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>The Andhra Pradesh Special Police is dedicated to maintaining law and order, ensuring public safety, and fostering community trust. Our highly trained personnel work tirelessly to serve the state with professionalism and commitment. Learn more about our mission, history, and specialized units.</p>
+        </div>
+    </section>
+
+    <!-- Officer Profiles Section -->
+    <section id="officers" class="section bg-light">
+        <div class="container">
+            <h2>Our Officers</h2>
+            <div class="row">
+                <div class="col-md-4 officer-card">
+                    <img src="https://via.placeholder.com/150" alt="Officer 1">
+                    <h4>Inspector Anil Kumar</h4>
+                    <p>Leading special operations with 15 years of experience.</p>
+                </div>
+                <div class="col-md-4 officer-card">
+                    <img src="https://via.placeholder.com/150" alt="Officer 2">
+                    <h4>Sub-Inspector Priya Reddy</h4>
+                    <p>Expert in community policing and public safety programs.</p>
+                </div>
+                <div class="col-md-4 officer-card">
+                    <img src="https://via.placeholder.com/150" alt="Officer 3">
+                    <h4>Constable Ravi Sharma</h4>
+                    <p>Dedicated to rapid response and emergency services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2>Gallery</h2>
+            <p>Explore our department's activities, events, and community engagement initiatives.</p>
+            <div class="row">
+                <div class="col-md-4 gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Training+Session" alt="Training Session">
+                </div>
+                <div class="col-md-4 gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Community+Outreach" alt="Community Outreach">
+                </div>
+                <div class="col-md-4 gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Parade" alt="Parade">
+                </div>
+                <div class="col-md-4 gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Patrol+Unit" alt="Patrol Unit">
+                </div>
+                <div class="col-md-4 gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Awards+Ceremony" alt="Awards Ceremony">
+                </div>
+                <div class="col-md-4 gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Safety+Workshop" alt="Safety Workshop">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <div class="container">
+            <h2>Community Resources</h2>
+            <p>Explore our resources to stay informed and safe. From crime prevention tips to emergency guidelines, we are here to support you.</p>
+            <ul>
+                <li><a href="#">Crime Prevention Guidelines</a></li>
+                <li><a href="#">Emergency Helplines</a></li>
+                <li><a href="#">Community Outreach Programs</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-light">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Your Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Your Email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Andhra Pradesh Special Police. All rights reserved.</p>
+            <p>Follow us: <a href="#" class="text-white">Facebook</a> | <a href="#" class="text-white">Twitter</a> | <a href="#" class="text-white">Instagram</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

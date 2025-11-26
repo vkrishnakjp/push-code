@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floating Clickable Image</title>
+  <style>
+    .floating-img {
+      position: fixed;     /* keeps image floating */
+      bottom: 20px;        /* distance from bottom */
+      right: 20px;         /* distance from right */
+      width: 100px;        /* adjust size */
+      cursor: pointer;     /* pointer when hover */
+      z-index: 1000;       /* keeps it above content */
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to My Page</h1>
+  <p>Scroll down... The image will keep floating!</p>
+
+  <!-- Floating clickable image -->
+  <a href="page2.html"> <!-- replace with your target page -->
+    <img src="image.jpg" alt="Floating Button" class="floating-img">
+  </a>
+
+  <p style="margin-top:2000px;">Bottom content for testing scroll</p>
+
+</body>
+</html>

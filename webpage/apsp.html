@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Department - City Police Services</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #ca1d2c;
+            --accent-gold: #d4af37;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background-color: var(--primary-blue) !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--accent-gold) !important;
+        }
+        .nav-link {
+            margin-left: 1rem;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--accent-gold) !important;
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2c5aa0 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .hero h1 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 3.5rem;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+        .btn-primary-police {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        .btn-primary-police:hover {
+            background-color: #e6c200;
+            border-color: #e6c200;
+            color: var(--primary-blue);
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        .section-title {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-gold);
+            margin: 15px auto 0;
+        }
+        .battalion-card {
+            border-left: 5px solid var(--accent-gold);
+            background-color: #f8f9fa;
+        }
+        .form-control:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        }
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home'); return false;">
+                <i class="fas fa-shield-alt"></i> ANDHRAPRADESH SPECIAL POLICE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home'); return false;">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('services'); return false;">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('battalions'); return false;">Battalions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Protecting Our Community</h1>
+                <p>Dedicated to serving and protecting with integrity, professionalism, and courage</p>
+                <button class="btn btn-primary-police btn-lg" onclick="showPage('services'); return false;">Learn Our Services</button>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3 class="h2" style="color: var(--primary-blue);">24/7</h3>
+                        <p class="text-muted">Emergency Response</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="h2" style="color: var(--primary-blue);">5</h3>
+                        <p class="text-muted">Active Battalions</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="h2" style="color: var(--primary-blue);">500+</h3>
+                        <p class="text-muted">Officers</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="h2" style="color: var(--primary-blue);">100%</h3>
+                        <p class="text-muted">Commitment</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h2 class="section-title mb-5">About Our Department</h2>
+                        <p class="lead mb-3">The APSP is committed to maintaining public safety and ensuring the well-being of all citizens in our community.</p>
+                        <p class="mb-3">Our highly trained officers work tirelessly to prevent crime, respond to emergencies, and build strong relationships with the residents we serve.</p>
+                        <p>With state-of-the-art equipment and comprehensive training programs, we maintain the highest standards of professional law enforcement.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://via.placeholder.com/500x400/1a3a52/ffffff?text=Police+Academy" alt="Police Academy" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">Why Choose Our Police Department</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="icon-box">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h5>Professional Officers</h5>
+                            <p>Highly trained and certified law enforcement professionals</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="icon-box">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h5>Quick Response</h5>
+                            <p>Rapid emergency response available 24/7</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="icon-box">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h5>Community Focused</h5>
+                            <p>Building trust and partnerships with the community</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="py-5">
+            <div class="container">
+                <h1 style="color: var(--primary-blue); margin-bottom: 40px;">Our Services</h1>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="service-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <h5 class="card-title">Emergency Response</h5>
+                                <p class="card-text">Immediate response to any emergency situation. Call 100 for urgent assistance.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="service-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <h5 class="card-title">Crime Investigation</h5>
+                                <p class="card-text">Professional investigation and forensic analysis of crimes in our jurisdiction.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="service-icon">
+                                    <i class="fas fa-road"></i>
+                                </div>
+                                <h5 class="card-title">Traffic Control</h5>
+                                <p class="card-text">Traffic regulation, accident investigation, and road safety enforcement.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="service-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h5 class="card-title">Community Education</h5>
+                                <p class="card-text">Safety awareness programs and community outreach initiatives for residents.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="service-icon">
+                                    <i class="fas fa-binoculars"></i>
+                                </div>
+                                <h5 class="card-title">Patrol Services</h5>
+                                <p class="card-text">Regular patrols and neighborhood watch programs to maintain public safety.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="service-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <h5 class="card-title">Report Filing</h5>
+                                <p class="card-text">Online and in-person filing of police reports and incident documentation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BATTALIONS PAGE -->
+    <div id="battalions" class="page">
+        <section class="py-5">
+            <div class="container">
+                <h1 style="color: var(--primary-blue); margin-bottom: 40px;">Police Battalions</h1>
+                
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> First Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Second Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Third Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Fourth Bettalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Fifth Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Sixth Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Seven Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Eight Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief James Morrison</p>
+                                <p class="card-text"><strong>Area:</strong> Northern Districts 1-4</p>
+                                <p class="card-text"><strong>Personnel:</strong> 120 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4001</p>
+                                <p class="card-text">Serving the northern region with comprehensive patrol and community services.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Nine Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief Sarah Williams</p>
+                                <p class="card-text"><strong>Area:</strong> Southern Districts 5-8</p>
+                                <p class="card-text"><strong>Personnel:</strong> 110 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4002</p>
+                                <p class="card-text">Dedicated to maintaining safety and order in the southern communities.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Eleventh Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief Michael Chen</p>
+                                <p class="card-text"><strong>Area:</strong> Eastern Districts 9-11</p>
+                                <p class="card-text"><strong>Personnel:</strong> 105 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4003</p>
+                                <p class="card-text">Protecting the eastern sector with specialized services and rapid response.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Fourteenth Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief Patricia Anderson</p>
+                                <p class="card-text"><strong>Area:</strong> Western Districts 12-14</p>
+                                <p class="card-text"><strong>Personnel:</strong> 95 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4004</p>
+                                <p class="card-text">Ensuring peace and security across the western communities.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card battalion-card">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: var(--primary-blue);">
+                                    <i class="fas fa-building"></i> Sixteenth Battalion
+                                </h5>
+                                <p class="card-text"><strong>Commandant:</strong> Deputy Chief David Thompson</p>
+                                <p class="card-text"><strong>Area:</strong> City-Wide Operations</p>
+                                <p class="card-text"><strong>Personnel:</strong> 70 Officers</p>
+                                <p class="card-text"><strong>Phone:</strong> (555) 123-4005</p>
+                                <p class="card-text">Specialized units for tactical operations, K-9, and major incident response.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="py-5">
+            <div class="container">
+                <h1 style="color: var(--primary-blue); margin-bottom: 40px;">Contact Us</h1>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-phone" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Emergency</h5>
+                                <p class="card-text"><strong>911</strong></p>
+                                <p class="text-muted">For immediate emergency assistance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-phone" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Non-Emergency</h5>
+                                <p class="card-text"><strong>(555) 123-4000</strong></p>
+                                <p class="text-muted">For non-urgent police matters</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-map-marker-alt" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Headquarters</h5>
+                                <p class="card-text">123 Police Plaza</p>
+                                <p class="text-muted">City, State 12345</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 25px;">Send us a Message</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-police btn-lg">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 25px;">Office Hours</h3>
+                        <div class="bg-light p-4 rounded">
+                            <p><strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM</p>
+                            <p><strong>Saturday:</strong> 9:00 AM - 4:00 PM</p>
+                            <p><strong>Sunday:</strong> Closed</p>
+                            <hr>
+                            <p><strong>Emergency Services:</strong> 24/7</p>
+                            <p><strong>Police Station:</strong> Open 24 hours</p>
+                        </div>
+
+                        <h3 style="color: var(--primary-blue); margin-top: 30px; margin-bottom: 20px;">Follow Us</h3>
+                        <div>
+                            <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-primary"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h5>APSP</h5>
+                    <p>Serving and protecting our community with integrity and professionalism.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="showPage('services'); return false;">Services</a></li>
+                        <li><a href="#" onclick="showPage('battalions'); return false;">Battalions</a></li>
+                        <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p>Emergency: <strong>911</strong></p>
+                    <p>Non-Emergency: <strong>(555) 123-4000</strong></p>
+                    <p>123 Police Plaza, City, State 12345</p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p>&copy; 2025 APSP. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

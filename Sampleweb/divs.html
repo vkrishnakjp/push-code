@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andhra Pradesh Special Police</title>
+    <!-- Bootstrap CSS (for navbar and basic utilities) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* Navbar */
+        .navbar {
+            background-color: #0033A0;
+            padding: 15px 0;
+        }
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .navbar-logo {
+            height: 50px;
+            margin-right: 10px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #FF0000;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: #0033A0;
+                padding: 10px;
+                display: none;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .navbar-toggler {
+                background: none;
+                border: none;
+                color: #fff;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 51, 160, 0.7), rgba(0, 51, 160, 0.7)), url('https://via.placeholder.com/1920x400') no-repeat center center;
+            background-size: cover;
+            color: #fff;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 5px solid #FF0000;
+        }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .btn-primary {
+            background-color: #0033A0;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+        }
+        .btn-primary:hover {
+            background-color: #FF0000;
+        }
+        /* General Section */
+        .section {
+            padding: 60px 20px;
+        }
+        .section-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #0033A0;
+        }
+        .section-content p {
+            font-size: 1rem;
+            text-align: center;
+            max-width: 800px;
+        }
+        /* Officer Profiles */
+        .officers-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .officer-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #FF0000;
+            text-align: center;
+            width: 300px;
+        }
+        .officer-card img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #0033A0;
+            margin-bottom: 15px;
+        }
+        .officer-card h4 {
+            font-size: 1.2rem;
+            color: #0033A0;
+        }
+        /* Gallery Section */
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .gallery-item {
+            width: 300px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.1);
+        }
+        /* Resources Section */
+        .resources-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            list-style: none;
+            padding: 0;
+        }
+        .resources-list li {
+            margin: 10px 0;
+        }
+        .resources-list a {
+            color: #0033A0;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .resources-list a:hover {
+            color: #FF0000;
+        }
+        /* Contact Form */
+        .contact-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-top: 5px solid #FF0000;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #0033A0;
+        }
+        .form-group input, .form-group textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        /* Floating Images */
+        .floating-image-1, .floating-image-2 {
+            position: absolute;
+            width: 150px;
+            opacity: 0.8;
+            z-index: 10;
+        }
+        .floating-image-1 {
+            top: 300px;
+            animation: floatHorizontal 10s linear infinite;
+        }
+        .floating-image-2 {
+            top: 600px;
+            animation: floatHorizontal 12s linear infinite reverse;
+        }
+        @keyframes floatHorizontal {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+        /* Footer */
+        footer {
+            background-color: #0033A0;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-content p {
+            margin: 5px 0;
+        }
+        .footer-content a {
+            color: #FF0000;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+        .footer-content a:hover {
+            color: #fff;
+        }
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .section-content h2 {
+                font-size: 1.5rem;
+            }
+            .officer-card, .gallery-item {
+                width: 100%;
+                max-width: 350px;
+            }
+            .floating-image-1, .floating-image-2 {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a class="navbar-brand" href="#">
+                <img src="https://via.placeholder.com/50x50?text=APSP+Logo" alt="APSP Logo" class="navbar-logo">
+                Andhra Pradesh Special Police
+            </a>
+            <button class="navbar-toggler" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#officers">Officers</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Images -->
+    <img src="https://via.placeholder.com/150x150?text=Patrol" alt="Patrol Floating Image" class="floating-image-1">
+    <img src="https://via.placeholder.com/150x150?text=Badge" alt="Badge Floating Image" class="floating-image-2">
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Welcome to Andhra Pradesh Special Police</h1>
+            <p>Protecting our community with courage, integrity, and dedication.</p>
+            <a href="#contact" class="btn-primary">Connect with Us</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-content">
+            <h2>About Us</h2>
+            <p>The Andhra Pradesh Special Police is dedicated to maintaining law and order, ensuring public safety, and fostering community trust. Our highly trained personnel work tirelessly to serve the state with professionalism and commitment. Learn more about our mission, history, and specialized units.</p>
+        </div>
+    </section>
+
+    <!-- Officer Profiles Section -->
+    <section id="officers" class="section" style="background-color: #fff;">
+        <div class="section-content">
+            <h2>Our Officers</h2>
+            <div class="officers-container">
+                <div class="officer-card">
+                    <img src="https://via.placeholder.com/150" alt="Officer 1">
+                    <h4>Inspector Anil Kumar</h4>
+                    <p>Leading special operations with 15 years of experience.</p>
+                </div>
+                <div class="officer-card">
+                    <img src="https://via.placeholder.com/150" alt="Officer 2">
+                    <h4>Sub-Inspector Priya Reddy</h4>
+                    <p>Expert in community policing and public safety programs.</p>
+                </div>
+                <div class="officer-card">
+                    <img src="https://via.placeholder.com/150" alt="Officer 3">
+                    <h4>Constable Ravi Sharma</h4>
+                    <p>Dedicated to rapid response and emergency services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="section-content">
+            <h2>Gallery</h2>
+            <p>Explore our department's activities, events, and community engagement initiatives.</p>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Training+Session" alt="Training Session">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Community+Outreach" alt="Community Outreach">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Parade" alt="Parade">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Patrol+Unit" alt="Patrol Unit">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Awards+Ceremony" alt="Awards Ceremony">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300?text=Safety+Workshop" alt="Safety Workshop">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <div class="section-content">
+            <h2>Community Resources</h2>
+            <p>Explore our resources to stay informed and safe. From crime prevention tips to emergency guidelines, we are here to support you.</p>
+            <ul class="resources-list">
+                <li><a href="#">Crime Prevention Guidelines</a></li>
+                <li><a href="#">Emergency Helplines</a></li>
+                <li><a href="#">Community Outreach Programs</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="background-color: #fff;">
+        <div class="section-content">
+            <h2>Contact Us</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Andhra Pradesh Special Police. All rights reserved.</p>
+            <p>Follow us: 
+                <a href="#">Facebook</a> | 
+                <a href="#">Twitter</a> | 
+                <a href="#">Instagram</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
